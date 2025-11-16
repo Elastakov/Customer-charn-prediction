@@ -122,9 +122,9 @@ scaled_data=pd.DataFrame(scaled,columns=all.columns,index=all.index)
 cat_features=['Gender','Subscription Type','Contract Length']
 num_features=['Age', 'Last Interaction', 'Total Spend', 'Usage Frequency', 'Support Calls', 'Payment Delay']
 alldata_cat=pd.get_dummies(alldata[cat_features])
-
+print(alldata_cat.head(2))
 alldata_num=alldata[num_features]
-#print(alldata_cat.info)
+
 
 #c) combining our preprocessed numerical and categorical data
 all_train_data=pd.concat([alldata_num,alldata_cat],axis=1)
@@ -158,15 +158,15 @@ confusion=confusion_matrix(val_y,prediction)
 print(f'confusion matrix:{confusion}')
 
 #grisearch under ranom forest
-#param_grid={'n_estimators':[50,150,250],'max_features':['sqrt','log2'],
-#            'max_depth':[4,6,8,10,None],'min_samples_split':[2,5,10]
-#            ,'min_samples_leaf':[1,2,4],'criterion':['gini','entropy']}
-#grid_search=GridSearchCV(estimator=RandomForestClassifier(random_state=42)
-#            ,param_grid=param_grid,cv=5,n_jobs=-1,verbose=2,scoring='accuracy')
-#grid_search.fit(train,churn)
-#print(grid_search.best_score_)
-#best_model= grid_search.best_estimator_
-#y_test=best_model.predict(test)
+param_grid={'n_estimators':[50,150,250],'max_features':['sqrt','log2'],
+            'max_depth':[4,6,8,10,None],'min_samples_split':[2,5,10]
+            ,'min_samples_leaf':[1,2,4],'criterion':['gini','entropy']}
+grid_search=GridSearchCV(estimator=RandomForestClassifier(random_state=42)
+            ,param_grid=param_grid,cv=5,n_jobs=-1,verbose=2,scoring='accuracy')
+grid_search.fit(trainsplit,churn)
+print(grid_search.best_score_)
+best_model= grid_search.best_estimator_
+y_test=best_model.predict(test)
 
 
 
@@ -181,14 +181,14 @@ print(f"accuracy:{accuracy*100}")
 confusionm=confusion_matrix(val_y,predictionlo)
 
 #gridsearch under logistic regression
-#param_Grid={'solver':['saga','liblinear']#optimazation algorthm
-#            ,'penalty':['l1','l2','elasticnet']#TYPE OF REGULARAZATION
-#            ,'C':[0.1,10,100]# inverse OF REGULARAZATION strength
-#            }
-#grid_sea=GridSearchCV(estimator=LogisticRegression(random_state=42,max_iter=5000),scoring='accuracy',
-#                      verbose=2,param_grid=param_Grid,cv=6,n_jobs=-1)
-#grid_sea.fit(X=train,y=churn)
-#print(grid_sea.best_score_)
-#print(grid_sea.best_params_)
-#better=grid_sea.best_estimator_
-#prediction_log=better.predict(test)
+param_Grid={'solver':['saga','liblinear']#optimazation algorthm
+            ,'penalty':['l1','l2','elasticnet']#TYPE OF REGULARAZATION
+            ,'C':[0.1,10,100]# inverse OF REGULARAZATION strength
+            }
+grid_sea=GridSearchCV(estimator=LogisticRegression(random_state=42,max_iter=5000),scoring='accuracy',
+                      verbose=2,param_grid=param_Grid,cv=6,n_jobs=-1)
+grid_sea.fit(X=trainsplit,y=churn)
+print(grid_sea.best_score_)
+print(grid_sea.best_params_)
+better=grid_sea.best_estimator_
+prediction_log=better.predict(test)
